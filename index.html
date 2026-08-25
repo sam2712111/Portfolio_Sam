@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Samata Nandy | Frontend Software Engineer</title>
+
+    <meta name="description"
+        content="Portfolio of Samata Nandy, Frontend Software Engineer specializing in React.js, Next.js, JavaScript and TypeScript." />
+
+    <meta name="keywords"
+        content="Samata Nandy, Frontend Developer, Frontend Software Engineer, React Developer, Next.js Developer, JavaScript Developer, TypeScript Developer, Kolkata" />
+
+    <meta name="author" content="Samata Nandy" />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg: #080808;
+            --surface: #111111;
+            --surface-light: #171717;
+            --text: #f4f4ef;
+            --muted: #929292;
+            --line: #292929;
+            --accent: #dfff3f;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "DM Sans", sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* =========================
+       NAVIGATION
+    ========================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 22px 0;
+            background: linear-gradient(to bottom,
+                    rgba(8, 8, 8, 0.96),
+                    transparent);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.06em;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .nav-links a {
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* =========================
+       HERO
+    ========================= */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            padding: 150px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border: 1px solid #222;
+            border-radius: 50%;
+            right: -220px;
+            top: 120px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid #1b1b1b;
+            border-radius: 50%;
+            right: -120px;
+            top: 220px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(58px, 10vw, 145px);
+            line-height: 0.84;
+            letter-spacing: -0.08em;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-bottom {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 40px;
+        }
+
+        .hero-description {
+            max-width: 560px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .hero-meta {
+            margin-top: 25px;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .hero-meta span {
+            border-left: 1px solid #333;
+            padding-left: 12px;
+        }
+
+        .button {
+            border: 1px solid #444;
+            padding: 15px 22px;
+            font-size: 13px;
+            transition: 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .button:hover {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        /* =========================
+       SECTIONS
+    ========================= */
+
+        section {
+            padding: 140px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(42px, 6vw, 78px);
+            line-height: 0.95;
+            letter-spacing: -0.07em;
+            font-weight: 600;
+        }
+
+        .section-note {
+            max-width: 280px;
+            color: #777;
+            font-size: 11px;
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* =========================
+       ABOUT
+    ========================= */
+
+        .about-content {
+            border-top: 1px solid var(--line);
+            padding-top: 35px;
+
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 90px;
+        }
+
+        .about-big {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(28px, 4vw, 52px);
+            line-height: 1.05;
+            letter-spacing: -0.05em;
+        }
+
+        .about-text {
+            color: var(--muted);
+            max-width: 620px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            border-top: 1px solid var(--line);
+            padding-top: 18px;
+        }
+
+        .stat-number {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 34px;
+            color: var(--text);
+        }
+
+        .stat-label {
+            color: #777;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 5px;
+        }
+
+        /* =========================
+       COMPANY LABEL
+    ========================= */
+
+        .company-label {
+            margin-top: 80px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .company-label span {
+            color: var(--accent);
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .company-label::after {
+            content: "";
+            height: 1px;
+            background: var(--line);
+            flex: 1;
+        }
+
+        /* =========================
+       PROJECTS
+    ========================= */
+
+        .projects {
+            border-top: 1px solid var(--line);
+        }
+
+        .project {
+            display: grid;
+            grid-template-columns: 60px 1fr 180px 170px;
+
+            align-items: center;
+            gap: 25px;
+
+            padding: 30px 0;
+
+            border-bottom: 1px solid var(--line);
+
+            transition: 0.3s ease;
+        }
+
+        .project:hover {
+            background: #0e0e0e;
+            padding-left: 18px;
+            padding-right: 18px;
+        }
+
+        .project-number {
+            color: #555;
+            font-size: 12px;
+        }
+
+        .project-name {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 30px;
+            letter-spacing: -0.04em;
+        }
+
+        .project-description {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        .project-tech {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .project-company {
+            color: var(--accent);
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .project-arrow {
+            color: var(--accent);
+            margin-left: 8px;
+        }
+
+        /* =========================
+       FEATURED PROJECTS
+    ========================= */
+
+        .featured-grid {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .featured-card {
+            min-height: 430px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #202020;
+            background:
+                radial-gradient(circle at 30% 30%,
+                    #242424,
+                    transparent 35%),
+                linear-gradient(135deg,
+                    #151515,
+                    #090909);
+            transition: 0.4s ease;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-6px);
+            border-color: #444;
+        }
+
+        .featured-number {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-family: "Space Grotesk";
+            font-size: 90px;
+            font-weight: 700;
+            color: #202020;
+            letter-spacing: -0.08em;
+        }
+
+        .featured-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+
+            background: linear-gradient(transparent,
+                    rgba(0, 0, 0, 0.97));
+        }
+
+        .featured-content small {
+            color: var(--accent);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        .featured-content h3 {
+            font-family: "Space Grotesk";
+            font-size: 34px;
+            margin-top: 7px;
+        }
+
+        .featured-content p {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 8px;
+            max-width: 500px;
+        }
+
+        .featured-link {
+            display: inline-block;
+            margin-top: 18px;
+            font-size: 12px;
+            color: var(--text);
+            border-bottom: 1px solid #555;
+            padding-bottom: 5px;
+        }
+
+        .featured-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* =========================
+       PROJECT DETAILS
+    ========================= */
+
+        .project-details {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+        }
+
+        .detail-card {
+            background: var(--bg);
+            padding: 30px;
+            min-height: 180px;
+        }
+
+        .detail-card span {
+            color: #555;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .detail-card h3 {
+            font-family: "Space Grotesk";
+            font-size: 25px;
+            margin-top: 30px;
+        }
+
+        .detail-card p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        /* =========================
+       SKILLS
+    ========================= */
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border: 1px solid var(--line);
+        }
+
+        .service {
+            background: var(--bg);
+            min-height: 260px;
+            padding: 35px;
+        }
+
+        .service-number {
+            color: #555;
+            font-size: 12px;
+        }
+
+        .service h3 {
+            font-family: "Space Grotesk";
+            font-size: 27px;
+            margin-top: 55px;
+            margin-bottom: 12px;
+        }
+
+        .service p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .skills-list {
+            margin-top: 35px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            border: 1px solid #333;
+            padding: 10px 15px;
+            font-size: 12px;
+            color: #aaa;
+            transition: 0.3s ease;
+        }
+
+        .skill:hover {
+            color: #000;
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* =========================
+       EXPERIENCE
+    ========================= */
+
+        .experience {
+            border-top: 1px solid var(--line);
+        }
+
+        .experience-item {
+            display: grid;
+            grid-template-columns: 190px 1fr 160px;
+            padding: 35px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .experience-company {
+            color: var(--accent);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .experience-role {
+            font-family: "Space Grotesk";
+            font-size: 27px;
+        }
+
+        .experience-description {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 10px;
+            max-width: 620px;
+        }
+
+        .experience-date {
+            color: #777;
+            font-size: 12px;
+            text-align: right;
+        }
+
+        /* =========================
+       EDUCATION
+    ========================= */
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .education-card {
+            border: 1px solid var(--line);
+            padding: 30px;
+            min-height: 200px;
+        }
+
+        .education-card small {
+            color: var(--accent);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .education-card h3 {
+            font-family: "Space Grotesk";
+            font-size: 22px;
+            margin-top: 30px;
+        }
+
+        .education-card p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        /* =========================
+       CONTACT
+    ========================= */
+
+        .contact {
+            border-top: 1px solid var(--line);
+            padding: 140px 0 90px;
+        }
+
+        .contact-title {
+            font-family: "Space Grotesk";
+            font-size: clamp(65px, 11vw, 155px);
+            line-height: 0.82;
+            letter-spacing: -0.08em;
+            font-weight: 700;
+        }
+
+        .contact-bottom {
+            margin-top: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 40px;
+        }
+
+        .contact-text {
+            color: #777;
+            max-width: 470px;
+            line-height: 1.7;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            color: #aaa;
+            border-bottom: 1px solid #444;
+            padding-bottom: 7px;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* =========================
+       FOOTER
+    ========================= */
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 25px 0;
+
+            display: flex;
+            justify-content: space-between;
+
+            color: #555;
+            font-size: 12px;
+        }
+
+        /* =========================
+       MOBILE
+    ========================= */
+
+        @media (max-width: 800px) {
+
+            .container {
+                width: calc(100% - 30px);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 130px;
+            }
+
+            .hero-bottom {
+                display: block;
+            }
+
+            .hero-description {
+                margin-bottom: 25px;
+            }
+
+            .hero-meta {
+                gap: 15px;
+            }
+
+            .section-heading {
+                display: block;
+            }
+
+            .section-note {
+                margin-top: 18px;
+            }
+
+            .about-content {
+                display: block;
+            }
+
+            .about-text {
+                margin-top: 30px;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .project {
+                grid-template-columns: 35px 1fr;
+            }
+
+            .project-tech,
+            .project-company {
+                display: none;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-details {
+                grid-template-columns: 1fr;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .experience-date {
+                text-align: left;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-bottom {
+                display: block;
+            }
+
+            .contact-text {
+                margin-bottom: 30px;
+            }
+
+            .contact-links {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .contact-title {
+                font-size: 18vw;
+            }
+
+            footer {
+                display: block;
+            }
+
+            footer span {
+                display: block;
+                margin-bottom: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+       NAVIGATION
+  ========================== -->
+
+    <nav>
+        <div class="container nav-inner">
+
+            <a href="#" class="logo">
+                SAMATA<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- =========================
+       HERO
+  ========================== -->
+
+    <header class="hero">
+
+        <div class="container hero-content">
+
+            <div class="eyebrow">
+                Frontend Software Engineer · React.js · Next.js
+            </div>
+
+            <h1>
+                BUILDING<br>
+                DIGITAL<br>
+                <span>EXPERIENCES.</span>
+            </h1>
+
+            <div class="hero-bottom">
+
+                <div>
+
+                    <p class="hero-description">
+                        I'm Samata Nandy, a Frontend Software Engineer specializing
+                        in React.js, Next.js, JavaScript and TypeScript. I build
+                        responsive, production-ready web applications with a strong
+                        focus on clean architecture, reusable components and
+                        thoughtful user experiences.
+                    </p>
+
+                    <div class="hero-meta">
+                        <span>Kolkata, India</span>
+                        <span>2+ Years Experience</span>
+                        <span>9+ Production Projects</span>
+                    </div>
+
+                </div>
+
+                <a href="#work" class="button">
+                    Explore My Work ↘
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+       ABOUT
+  ========================== -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2 class="section-title">
+                    About
+                </h2>
+
+                <div class="section-note">
+                    The engineer behind the interface.
+                </div>
+
+            </div>
+
+
+            <div class="about-content">
+
+                <div class="about-big">
+
+                    Turning ideas,
+                    designs and APIs
+                    into working
+                    digital products.
+
+                </div>
+
+
+                <div class="about-text">
+
+                    <p>
+                        I'm Samata Nandy, a Frontend Software Engineer with
+                        2+ years of professional experience building responsive
+                        and production-ready web applications.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        My core expertise lies in React.js, Next.js, JavaScript,
+                        TypeScript, Tailwind CSS and modern frontend architecture.
+                        I enjoy transforming Figma designs into polished,
+                        responsive interfaces and building reusable component systems.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        I've worked on corporate websites, business platforms,
+                        event-streaming applications, portfolio websites and
+                        full-stack administrative systems for Anhad Technocrafts,
+                        AppebSoft and other clients.
+                    </p>
+
+
+                    <div class="about-stats">
+
+                        <div class="stat">
+                            <div class="stat-number">9+</div>
+                            <div class="stat-label">Production Projects</div>
+                        </div>
+
+                        <div class="stat">
+                            <div class="stat-number">40+</div>
+                            <div class="stat-label">Responsive Pages</div>
+                        </div>
+
+                        <div class="stat">
+                            <div class="stat-number">35+</div>
+                            <div class="stat-label">Reusable Components</div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+       WORK
+  ========================== -->
+
+    <section id="work">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2 class="section-title">
+                    Selected Work
+                </h2>
+
+                <div class="section-note">
+                    Production websites and applications developed across
+                    Anhad Technocrafts, AppebSoft and client projects.
+                </div>
+
+            </div>
+
+
+            <!-- ANHAD TECHNOCRAFTS -->
+
+            <div class="company-label">
+                <span>Anhad Technocrafts</span>
+            </div>
+
+            <div class="projects">
+
+
+                <!-- Highloka -->
+
+                <a href="https://highloka.com" target="_blank" rel="noopener" class="project">
+
+                    <div class="project-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <h3 class="project-name">
+                            Highloka
+                            <span class="project-arrow">↗</span>
+                        </h3>
+
+                        <p class="project-description">
+                            Production event-streaming platform with event browsing,
+                            search, category filtering, video streaming, login and
+                            ticket booking.
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech">
+                        Next.js / React / SSR
+                    </div>
+
+                    <div class="project-company">
+                        Anhad Technocrafts
+                    </div>
+
+                </a>
+
+
+                <!-- NHC Oil -->
+
+                <a href="https://www.nhcoil.com/" target="_blank" rel="noopener" class="project">
+
+                    <div class="project-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <h3 class="project-name">
+                            NHC Oil
+                            <span class="project-arrow">↗</span>
+                        </h3>
+
+                        <p class="project-description">
+                            Responsive corporate website developed from Figma designs
+                            with reusable and accessible frontend components.
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech">
+                        React / Tailwind
+                    </div>
+
+                    <div class="project-company">
+                        Anhad Technocrafts
+                    </div>
+
+                </a>
+
+
+                <!-- Mittal Tube -->
+
+                <a href="https://mittaltube.com" target="_blank" rel="noopener" class="project">
+
+                    <div class="project-number">
+                        03
+                    </div>
+
+                    <div>
+
+                        <h3 class="project-name">
+                            Mittal Tube
+                            <span class="project-arrow">↗</span>
+                        </h3>
+
+                        <p class="project-description">
+                            Production-ready corporate website with reusable layouts
+                            and SEO-friendly architecture.
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech">
+                        Next.js / Tailwind
+                    </div>
+
+                    <div class="project-company">
+                        Anhad Technocrafts
+                    </div>
+
+                </a>
+
+
+                <!-- Goel Steel -->
+
+                <a href="https://www.goelsteelenterprises.com/" target="_blank" rel="noopener" class="project">
+
+                    <div class="project-number">
+                        04
+                    </div>
+
+                    <div>
+
+                        <h3 class="project-name">
+                            Goel Steel
+                            <span class="project-arrow">↗</span>
+                        </h3>
+
+                        <p class="project-description">
+                            Responsive corporate website with optimized,
+                            cross-browser-compatible layouts.
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech">
+                        Next.js / Tailwind
+                    </div>
+
+                    <div class="project-company">
+                        Anhad Technocrafts
+                    </div>
+
+                </a>
+
+
+                <!-- Tanvika -->
+
+                <a href="https://tanvikaispat.com" target="_blank" rel="noopener" class="project">
+
+                    <div class="project-number">
+                        05
+                    </div>
+
+                    <div>
+
+                        <h3 class="project-name">
+                            Tanvika Ispat
+                            <span class="project-arrow">↗</span>
+                        </h3>
+
+                        <p class="project-description">
+                            Responsive business website with reusable components
+                            and a mobile-first frontend implementation.
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech">
+                        React / Tailwind
+                    </div>
+
+                    <div class="project-company">
+                        Anhad Technocrafts
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- APPEBSOFT -->
+
+            <div class="company-label">
+                <span>AppebSoft</span>
+            </div>
+
+            <div class="projects">
+
+
+                <!-- AppebSoft -->
+
+                <a href="https://www.appebsoft.com/" target="_blank" rel="noopener" class="project">
+
+                    <div class="project-number">
+                        06
+                    </div>
+
+                    <div>
+
+                        <h3 class="project-name">
+                            AppebSoft
+                            <span class="project-arrow">↗</span>
+                        </h3>
+
+                        <p class="project-description">
+                            Corporate technology website with custom UI animations,
+                            interactive transitions and multiple service pages.
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech">
+                        React / UI / Animation
+                    </div>
+
+                    <div class="project-company">
+                        AppebSoft
+                    </div>
+
+                </a>
+
+
+                <!-- Wash E Laundry -->
+
+                <a href="https://washelaundry.in" target="_blank" rel="noopener" class="project">
+
+                    <div class="project-number">
+                        07
+                    </div>
+
+                    <div>
+
+                        <h3 class="project-name">
+                            Wash E Laundry
+                            <span class="project-arrow">↗</span>
+                        </h3>
+
+                        <p class="project-description">
+                            Responsive laundry service website with mobile-first
+                            layouts, reusable components and email-integrated contact form.
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech">
+                        React / Responsive UI
+                    </div>
+
+                    <div class="project-company">
+                        AppebSoft
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- PERSONAL / CLIENT PROJECTS -->
+
+            <div class="company-label">
+                <span>Client & Personal Projects</span>
+            </div>
+
+            <div class="projects">
+
+
+                <!-- Variance -->
+
+                <a href="https://www.varianceinteriors.com/" target="_blank" rel="noopener" class="project">
+
+                    <div class="project-number">
+                        08
+                    </div>
+
+                    <div>
+
+                        <h3 class="project-name">
+                            Variance Interiors
+                            <span class="project-arrow">↗</span>
+                        </h3>
+
+                        <p class="project-description">
+                            Modern interior design portfolio website focused on
+                            performance, usability and visual presentation.
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech">
+                        React.js
+                    </div>
+
+                    <div class="project-company">
+                        Client Project
+                    </div>
+
+                </a>
+
+
+                <!-- Rhitam -->
+
+                <a href="https://www.rhitomsarkar.com/" target="_blank" rel="noopener" class="project">
+
+                    <div class="project-number">
+                        09
+                    </div>
+
+                    <div>
+
+                        <h3 class="project-name">
+                            Rhitam Sarkar
+                            <span class="project-arrow">↗</span>
+                        </h3>
+
+                        <p class="project-description">
+                            Personal portfolio website with reusable sections,
+                            modern UI and optimized responsive layouts.
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech">
+                        React.js
+                    </div>
+
+                    <div class="project-company">
+                        Personal Portfolio
+                    </div>
+
+                </a>
+
+
+                <!-- IMS -->
+
+                <a href="#" class="project">
+
+                    <div class="project-number">
+                        10
+                    </div>
+
+                    <div>
+
+                        <h3 class="project-name">
+                            Institution Management System
+                        </h3>
+
+                        <p class="project-description">
+                            Full-stack administrative system with authentication,
+                            attendance, user, course, class and subject management.
+                        </p>
+
+                    </div>
+
+                    <div class="project-tech">
+                        Node / Express / MongoDB
+                    </div>
+
+                    <div class="project-company">
+                        Personal Project
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- FEATURED PROJECTS -->
+
+            <div class="featured-grid">
+
+
+                <article class="featured-card">
+
+                    <div class="featured-number">
+                        01
+                    </div>
+
+                    <div class="featured-content">
+
+                        <small>
+                            Featured Project · Anhad Technocrafts
+                        </small>
+
+                        <h3>
+                            Highloka
+                        </h3>
+
+                        <p>
+                            A production event-streaming platform built using
+                            Next.js and React with SSR, event discovery, search,
+                            filtering, streaming, authentication and ticket booking.
+                        </p>
+
+                        <a href="https://highloka.com" target="_blank" rel="noopener" class="featured-link">
+                            Visit Highloka ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="featured-card">
+
+                    <div class="featured-number">
+                        02
+                    </div>
+
+                    <div class="featured-content">
+
+                        <small>
+                            Featured Project · AppebSoft
+                        </small>
+
+                        <h3>
+                            AppebSoft
+                        </h3>
+
+                        <p>
+                            Corporate technology website featuring custom interface
+                            animations, responsive layouts, interactive transitions
+                            and service focused content architecture.
+                        </p>
+
+                        <a href="https://www.appebsoft.com/" target="_blank" rel="noopener" class="featured-link">
+                            Visit AppebSoft ↗
+                        </a>
+
+                    </div>
+
+                    <!-- PROJECT 09 -->
+
+                    <a href="https://www.machsg.com/" class="project" target="_blank" rel="noopener noreferrer">
+                        <div class="project-number">
+                            09
+                        </div>
+
+                        <div>
+                            <h3 class="project-name">
+                                MACHSG
+                            </h3>
+
+                            <p class="project-description">
+                                Professional corporate website developed with a focus on
+                                responsive design, clear content presentation and a modern
+                                business focused digital experience.
+                            </p>
+                        </div>
+
+                        <div class="project-tech">
+                            Web Development
+                        </div>
+
+                        <div class="project-company">
+                            Client Project
+                        </div>
+                    </a>
+
+                </article>
+
+
+            </div>
+
+
+            <!-- PROJECT METRICS -->
+
+            <div class="project-details">
+
+                <div class="detail-card">
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <h3>
+                        9+ Production Projects
+                    </h3>
+
+                    <p>
+                        Delivered production websites and applications across
+                        corporate, business, portfolio and platform projects.
+                    </p>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <span>
+                        Components
+                    </span>
+
+                    <h3>
+                        35+ Reusable UI Components
+                    </h3>
+
+                    <p>
+                        Built reusable buttons, cards, forms, navigation systems,
+                        layouts and interface patterns.
+                    </p>
+
+                </div>
+
+
+                <div class="detail-card">
+
+                    <span>
+                        Integration
+                    </span>
+
+                    <h3>
+                        15+ REST APIs
+                    </h3>
+
+                    <p>
+                        Integrated APIs with loading, error and responsive
+                        application states across business applications.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+       SKILLS
+  ========================== -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2 class="section-title">
+                    Skills
+                </h2>
+
+                <div class="section-note">
+                    Engineering · Architecture · Interface
+                </div>
+
+            </div>
+
+
+            <div class="services">
+
+
+                <div class="service">
+
+                    <span class="service-number">
+                        01
+                    </span>
+
+                    <h3>
+                        Frontend Engineering
+                    </h3>
+
+                    <p>
+                        React.js, Next.js, JavaScript, TypeScript,
+                        Redux Toolkit, Context API, Tailwind CSS,
+                        Bootstrap and responsive application development.
+                    </p>
+
+                </div>
+
+
+                <div class="service">
+
+                    <span class="service-number">
+                        02
+                    </span>
+
+                    <h3>
+                        Backend & APIs
+                    </h3>
+
+                    <p>
+                        Node.js, Express.js, MongoDB, REST APIs,
+                        JWT authentication, Axios, TanStack Query,
+                        React Hook Form, Multer and Cloudinary.
+                    </p>
+
+                </div>
+
+
+                <div class="service">
+
+                    <span class="service-number">
+                        03
+                    </span>
+
+                    <h3>
+                        UI & Engineering
+                    </h3>
+
+                    <p>
+                        Figma implementation, reusable component architecture,
+                        SSR, image optimization, accessibility, cross-browser QA
+                        and production-focused responsive design.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="skills-list">
+
+                <span class="skill">React.js</span>
+                <span class="skill">Next.js</span>
+                <span class="skill">JavaScript ES6+</span>
+                <span class="skill">TypeScript</span>
+                <span class="skill">HTML5</span>
+                <span class="skill">CSS3</span>
+                <span class="skill">Tailwind CSS</span>
+                <span class="skill">Bootstrap</span>
+                <span class="skill">Redux Toolkit</span>
+                <span class="skill">Context API</span>
+                <span class="skill">Node.js</span>
+                <span class="skill">Express.js</span>
+                <span class="skill">MongoDB</span>
+                <span class="skill">REST APIs</span>
+                <span class="skill">JWT</span>
+                <span class="skill">Axios</span>
+                <span class="skill">TanStack Query</span>
+                <span class="skill">React Hook Form</span>
+                <span class="skill">Multer</span>
+                <span class="skill">Cloudinary</span>
+                <span class="skill">Git</span>
+                <span class="skill">GitHub</span>
+                <span class="skill">Postman</span>
+                <span class="skill">Figma</span>
+                <span class="skill">Vercel</span>
+                <span class="skill">Netlify</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+       EXPERIENCE
+  ========================== -->
+
+    <section id="experience">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2 class="section-title">
+                    Experience
+                </h2>
+
+                <div class="section-note">
+                    Professional journey and responsibilities.
+                </div>
+
+            </div>
+
+
+            <div class="experience">
+
+
+                <!-- ANHAD -->
+
+                <div class="experience-item">
+
+                    <div class="experience-company">
+                        Anhad Technocrafts
+                    </div>
+
+                    <div>
+
+                        <div class="experience-role">
+                            Frontend Developer
+                        </div>
+
+                        <div class="experience-description">
+
+                            Delivered frontend development for 8 production
+                            React.js and Next.js applications. Built 40+ responsive
+                            pages and 35+ reusable components, integrated 15+ REST APIs,
+                            implemented SSR for Highloka and collaborated with designers
+                            and backend engineers using Git branches and pull requests.
+
+                        </div>
+
+                    </div>
+
+                    <div class="experience-date">
+                        May 2024 — Present
+                    </div>
+
+                </div>
+
+
+                <!-- APPEBSOFT -->
+
+                <div class="experience-item">
+
+                    <div class="experience-company">
+                        AppebSoft
+                    </div>
+
+                    <div>
+
+                        <div class="experience-role">
+                            Frontend Developer · Part-Time
+                        </div>
+
+                        <div class="experience-description">
+
+                            Built approximately 80% of the AppebSoft company website,
+                            including custom UI animations and interactive transitions.
+                            Also developed Wash E Laundry with responsive layouts,
+                            reusable components and an email-integrated contact form.
+
+                        </div>
+
+                    </div>
+
+                    <div class="experience-date">
+                        March 2026 — Present
+                    </div>
+
+                </div>
+
+
+                <!-- THINK AVATOR -->
+
+                <div class="experience-item">
+
+                    <div class="experience-company">
+                        Think Avator
+                    </div>
+
+                    <div>
+
+                        <div class="experience-role">
+                            Graphic & Web Designer
+                        </div>
+
+                        <div class="experience-description">
+
+                            Built responsive websites using HTML, CSS, JavaScript
+                            and Bootstrap for multiple small and mid-sized business
+                            clients. Worked directly with clients from requirements
+                            gathering through design revisions and final delivery.
+
+                        </div>
+
+                    </div>
+
+                    <div class="experience-date">
+                        Oct 2022 — Apr 2024
+                    </div>
+
+                </div>
+
+
+                <!-- SANA BEACH -->
+
+                <div class="experience-item">
+
+                    <div class="experience-company">
+                        Sana Beach Resort
+                    </div>
+
+                    <div>
+
+                        <div class="experience-role">
+                            Junior Sales Manager · Client Relations
+                        </div>
+
+                        <div class="experience-description">
+
+                            Managed client communication and service coordination
+                            in a customer-facing role, developing stakeholder
+                            communication and relationship management skills.
+
+                        </div>
+
+                    </div>
+
+                    <div class="experience-date">
+                        Dec 2019 — Oct 2022
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+       EDUCATION
+  ========================== -->
+
+    <section id="education">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <h2 class="section-title">
+                    Education
+                </h2>
+
+                <div class="section-note">
+                    Education and professional development.
+                </div>
+
+            </div>
+
+
+            <div class="education-grid">
+
+
+                <div class="education-card">
+
+                    <small>
+                        Education
+                    </small>
+
+                    <h3>
+                        Bachelor of Business Management
+                    </h3>
+
+                    <p>
+                        Techno India, Kolkata
+                    </p>
+
+                </div>
+
+
+                <div class="education-card">
+
+                    <small>
+                        Certification
+                    </small>
+
+                    <h3>
+                        MERN Stack Development
+                    </h3>
+
+                    <p>
+                        Webskitters Academy
+                    </p>
+
+                </div>
+
+
+                <div class="education-card">
+
+                    <small>
+                        Certification
+                    </small>
+
+                    <h3>
+                        Graphic & Web Design
+                    </h3>
+
+                    <p>
+                        GWDD+ · Arena Animation
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+       CONTACT
+  ========================== -->
+
+    <section class="contact" id="contact">
+
+        <div class="container">
+
+            <div class="eyebrow">
+                Let's build something meaningful.
+            </div>
+
+            <h2 class="contact-title">
+                LET'S<br>
+                BUILD<br>
+                TOGETHER.
+            </h2>
+
+
+            <div class="contact-bottom">
+
+                <p class="contact-text">
+
+                    I'm open to frontend engineering opportunities,
+                    product development projects and collaborations.
+                    If you have an interesting idea or opportunity,
+                    let's talk.
+
+                </p>
+
+
+                <div class="contact-links">
+
+                    <a href="mailto:samatanandy27@gmail.com" class="contact-link">
+                        samatanandy27@gmail.com ↗
+                    </a>
+
+                    <a href="tel:+919748194392" class="contact-link">
+                        +91 9748194392 ↗
+                    </a>
+
+                    <a href="https://linkedin.com/in/samata-nandy-079118256" target="_blank" rel="noopener"
+                        class="contact-link">
+                        LinkedIn ↗
+                    </a>
+
+                    <a href="https://github.com/sam2712111" target="_blank" rel="noopener" class="contact-link">
+                        GitHub ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+       FOOTER
+  ========================== -->
+
+    <footer class="container">
+
+        <span>
+            © 2026 Samata Nandy
+        </span>
+
+        <span>
+            Frontend Software Engineer · React.js · Next.js
+        </span>
+
+    </footer>
+
+
+</body>
+
+</html>
