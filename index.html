@@ -830,6 +830,29 @@
         scroll-behavior: auto !important
       }
     }
+
+    .hero-profile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-profile img {
+  width: 100%;
+  max-width: 320px;
+  height: 400px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 160px 160px 20px 20px;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .hero-profile img {
+    max-width: 250px;
+    height: 320px;
+  }
+}
   </style>
   <script>document.documentElement.className += ' js';</script>
 </head>
@@ -865,28 +888,55 @@
       data-title="Samata Nandy | Frontend Engineer in Kolkata | React & Next.js">
 
       <section class="hero" id="top" style="padding-bottom:clamp(48px,7vw,90px)">
-        <div class="wrap hero-grid">
-          <div>
-            <p class="eyebrow">Kolkata, India &nbsp;·&nbsp; Open to frontend and UI/UX roles</p>
-            <h1>Samata Nandy</h1>
-            <p class="role">Frontend engineer working with React and Next.js</p>
-            <p class="lede">I came to frontend engineering through graphic and web design. I've worked on Highloka's
-              event platform and built an app for managing classes and attendance.</p>
-            <div class="cta">
-              <a class="btn primary" href="#work">View selected work</a>
-              <a class="btn" href="Samata_Nandy_Graphics_UIUX_Portfolio.pdf" download>Graphics and UI/UX portfolio
-                (PDF)</a>
-            </div>
-            <p class="inline-links"><a href="mailto:samatanandy27@gmail.com">Email me</a> / <a
-                href="https://linkedin.com/in/samata-nandy-079118256" rel="noopener">LinkedIn</a> / <a
-                href="https://github.com/sam2712111" rel="noopener">GitHub</a></p>
-          </div>
-          <aside class="hero-card" aria-label="Key numbers">
-            <div class="stat"><strong>40+</strong><span>responsive pages</span></div>
-            <div class="stat"><strong>35+</strong><span>reusable components</span></div>
-            <div class="stat"><strong>15+</strong><span>REST API integrations</span></div>
-          </aside>
-        </div>
+       <div class="wrap hero-grid">
+
+  <div>
+    <p class="eyebrow">Kolkata, India &nbsp;·&nbsp; Open to frontend and UI/UX roles</p>
+
+    <h1>Samata Nandy</h1>
+
+    <p class="role">Frontend engineer working with React and Next.js</p>
+
+    <p class="lede">
+      I came to frontend engineering through graphic and web design.
+      I've worked on Highloka's event platform and built an app for
+      managing classes and attendance.
+    </p>
+
+    <div class="cta">
+      <a class="btn primary" href="#work">View selected work</a>
+
+      <a class="btn" href="Samata_Nandy_Graphics_UIUX_Portfolio.pdf"
+         target="_blank" rel="noopener">
+        View Design Portfolio
+      </a>
+
+      <a class="btn" href="Samata_Nandy_Graphics_UIUX_Portfolio.pdf" download>
+        Download Portfolio
+      </a>
+    </div>
+
+    <p class="inline-links">
+      <a href="mailto:samatanandy27@gmail.com">Email me</a> /
+      <a href="https://linkedin.com/in/samata-nandy-079118256" rel="noopener">LinkedIn</a> /
+      <a href="https://github.com/sam2712111" rel="noopener">GitHub</a>
+    </p>
+  </div>
+
+    <!-- Profile Image -->
+  <div class="hero-profile">
+    <img src="Layer 2.png" alt="Samata Nandy Profile">
+  </div>
+
+  <aside class="hero-card" aria-label="Key numbers">
+    <div class="stat"><strong>40+</strong><span>responsive pages</span></div>
+    <div class="stat"><strong>35+</strong><span>reusable components</span></div>
+    <div class="stat"><strong>15+</strong><span>REST API integrations</span></div>
+  </aside>
+
+
+
+</div>
       </section>
 
       <section id="work" aria-labelledby="work-h">
